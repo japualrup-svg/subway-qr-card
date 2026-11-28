@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Mind | التحكم بالألعاب بالرؤية الحاسوبية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(129, 140, 248, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: #F1F5F9;
+      padding: 20px 16px 40px;
+      line-height: 1.7;
+    }
+    .container { max-width: 600px; margin: 0 auto; }
+
+    /* الترويسة */
+    .hero {
+      background: linear-gradient(145deg, rgba(23, 33, 54, 0.92), rgba(13, 20, 36, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .logo-wrap {
+      width: 82px; height: 82px; margin: 0 auto 12px;
+      border-radius: 20px; background: #0B1120;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      padding: 8px; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+    .badge {
+      display: inline-block; background: rgba(56, 189, 248, 0.15);
+      color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 800; margin-bottom: 8px;
+    }
+    h1 { font-size: 23px; font-weight: 900; color: #FFFFFF; margin-bottom: 8px; }
+    .subtitle { font-size: 14.5px; color: #CBD5E1; }
+
+    /* البطاقات */
+    .card {
+      background: rgba(23, 33, 54, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 17.5px; font-weight: 800; color: #38BDF8;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* خطوات اللعب */
+    .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ctrl-item {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: center;
+    }
+    .ctrl-icon { font-size: 22px; margin-bottom: 4px; }
+    .ctrl-label { font-size: 14px; font-weight: 800; color: #F8FAFC; }
+    .ctrl-desc { font-size: 12.5px; color: #94A3B8; }
+
+    /* التقنيات */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #C7D2FE;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* التطبيقات الواقعية */
+    .use-case {
+      background: rgba(11, 17, 32, 0.65);
+      border-right: 3px solid #10B981;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+    .use-case:last-child { margin-bottom: 0; }
+
+    /* زر المتابعة */
+    .cta-btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+      color: #FFFFFF; font-size: 16px; font-weight: 800;
+      padding: 14px; border-radius: 14px; margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+    }
+    .footer { text-align: center; font-size: 12.5px; color: #64748B; margin-top: 20px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Agentic Mind Logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="badge">Agentic Mind • مشروع الرؤية الحاسوبية</div>
+      <h1>🕹️ التحكم بالألعاب بدون لمس</h1>
+      <p class="subtitle">
+        تحويل كاميرا اللابتوب العادية إلى وحدة تحكم افتراضية (Virtual Joystick) تلتقط حركة إصبعك في الهواء وتترجمها لأوامر فورية داخل اللعبة دون أي حساسات إضافية.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎮 كيف تلعب الآن؟</div>
+      <div class="controls-grid">
+        <div class="ctrl-item">
+          <div class="ctrl-icon">🟢</div>
+          <div class="ctrl-label">نقطة الارتكاز</div>
+          <div class="ctrl-desc">ضع السبابة داخل الدائرة الخضراء في المنتصف</div>
+        </div>
+        <div class="ctrl-item">
+          <div class="ctrl-icon">↔️</div>
+          <div class="ctrl-label">يمين ويسار</div>
+          <div class="ctrl-desc">حرّك إصبعك خارج الدائرة لتغيير المسار</div>
+        </div>
+        <div class="ctrl-item">
+          <div class="ctrl-icon">⬆️</div>
+          <div class="ctrl-label">القفز</div>
+          <div class="ctrl-desc">ارفع إصبعك للأعلى فوق الدائرة</div>
+        </div>
+        <div class="ctrl-item">
+          <div class="ctrl-icon">⬇️</div>
+          <div class="ctrl-label">الانزلاق</div>
+          <div class="ctrl-desc">أنزل إصبعك للأسفل تحت الدائرة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ التقنيات المستخدمة في النظام</div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">OpenCV الرؤية الحاسوبية</span>
+        <span class="tag">MediaPipe Hand Landmarks (21 نقطة)</span>
+        <span class="tag">PyAutoGUI محاكاة الإدخال</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌍 تطبيقات حقيقية للفكرة</div>
+      <div class="use-case">
+        <strong>🏥 القطاع الطبي:</strong> تحكم الأطباء بالشاشات والصور الطبية في غرف العمليات بدون لمس للحفاظ على التعقيم الكامل.
+      </div>
+      <div class="use-case">
+        <strong>♿ التكنولوجيا المساعدة:</strong> تمكين ذوي الإعاقات الحركية من التفاعل مع الحاسوب عبر إيماءات اليد البسيطة.
+      </div>
+    </div>
+
+    <a href="https://www.instagram.com/" target="_blank" class="cta-btn">
+      📸 تابع مشاريع فريق Agentic Mind على إنستغرام
+    </a>
+
+    <div class="footer">تطوير وتنفيذ فريق Agentic Mind • 2026</div>
+  </div>
+</body>
+</html>
